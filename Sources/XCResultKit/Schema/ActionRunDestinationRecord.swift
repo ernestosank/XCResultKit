@@ -16,7 +16,7 @@
 import Foundation
 
 public struct ActionRunDestinationRecord: XCResultObject {
-    public let displayName: String
+    public let displayName: String?
     public let targetArchitecture: String
     public let targetDeviceRecord: ActionDeviceRecord
     public let localComputerRecord: ActionDeviceRecord
@@ -25,7 +25,7 @@ public struct ActionRunDestinationRecord: XCResultObject {
     public init?(_ json: [String: AnyObject]) {
         
         do {
-            displayName = try xcRequired(element: "displayName", from: json)
+            displayName = xcOptional(element: "displayName", from: json)
             targetArchitecture = try xcRequired(element: "targetArchitecture", from: json)
             targetDeviceRecord = try xcRequired(element: "targetDeviceRecord", from: json)
             localComputerRecord = try xcRequired(element: "localComputerRecord", from: json)

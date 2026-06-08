@@ -24,7 +24,7 @@ public struct ActionRecord: XCResultObject {
     public let title: String?
     public let startedTime: Date
     public let endedTime: Date
-    public let runDestination: ActionRunDestinationRecord
+    public let runDestination: ActionRunDestinationRecord?
     public let buildResult: ActionResult
     public let actionResult: ActionResult
     public let testPlanName: String?
@@ -39,7 +39,7 @@ public struct ActionRecord: XCResultObject {
             title = xcOptional(element: "title", from: json)
             startedTime = try xcRequired(element: "startedTime", from: json)
             endedTime = try xcRequired(element: "endedTime", from: json)
-            runDestination = try xcRequired(element: "runDestination", from: json)
+            runDestination = xcOptional(element: "runDestination", from: json)
             testPlanName = xcOptional(element: "testPlanName", from: json)
         } catch {
             logError("Error parsing ActionRecord: \(error.localizedDescription)")
